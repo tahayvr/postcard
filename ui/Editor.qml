@@ -214,6 +214,11 @@ Rectangle {
     property var manifest: null
     // "settings" or "about" take the inspector's place while they are open.
     property string panel: ""
+    // Too narrow for the picture and the inspector side by side (a small or
+    // portrait screen), the picture keeps the whole width and the open panel
+    // slides over it. The Style button shows or hides the inspector.
+    readonly property bool narrow: width < Style.space(600)
+    property bool inspectorOpen: false
     readonly property Item sidePanel: settingsPanel.visible ? settingsPanel
                                     : aboutPanel.visible ? aboutPanel
                                     : inspector.visible ? inspector : null
@@ -351,7 +356,7 @@ Rectangle {
             top: header.bottom
             bottom: footer.top
             left: rail.visible ? rail.right : parent.left
-            right: editor.sidePanel ? editor.sidePanel.left : parent.right
+            right: editor.sidePanel && !editor.narrow ? editor.sidePanel.left : parent.right
         }
         clip: true
 
@@ -716,13 +721,36 @@ Rectangle {
         }
     }
 
+    // Narrow: the panel lies over the picture, so it needs a ground of its own.
+    Rectangle {
+        visible: editor.narrow && editor.sidePanel !== null
+        anchors.fill: editor.sidePanel ? editor.sidePanel : undefined
+        color: editor.color
+        // Presses and wheel turns between the panel's controls stop here
+        // instead of reaching the picture underneath.
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onWheel: function (wheel) { wheel.accepted = true; }
+        }
+    }
+
+    IconButton {
+        z: 1
+        visible: editor.narrow && doc.hasContent && editor.panel === ""
+        anchors { right: parent.right; bottom: footer.top; margins: Ui.pad }
+        label: editor.inspectorOpen ? "Done" : "Style"
+        primary: true
+        onClicked: editor.inspectorOpen = !editor.inspectorOpen
+    }
+
     Inspector {
         id: inspector
         doc: editor.doc
         systemThemes: editor.systemThemes
         anchors { top: header.bottom; bottom: footer.top; right: parent.right }
         width: Style.space(300)
-        visible: doc.hasContent && editor.panel === ""
+        visible: doc.hasContent && editor.panel === "" && (!editor.narrow || editor.inspectorOpen)
         onCopyTextRequested: editor.copyTextRequested()
         onLogoRequested: editor.logoRequested()
         onShotRequested: function (action, id) { editor.shotRequested(action, id); }
