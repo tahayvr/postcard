@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import "controls"
 import "../lib/Model.js" as Model
 import "../lib/Code.js" as Code
@@ -489,7 +490,7 @@ Flickable {
                         width: insp.tileCell
                         height: Ui.swatch
                         border.width: doc.bgGradient === modelData.key ? 2 : (ma.containsMouse ? 1 : 0)
-                        border.color: doc.bgGradient === modelData.key ? Color.foreground : Ui.textMuted
+                        border.color: doc.bgGradient === modelData.key ? Commons.Color.foreground : Ui.textMuted
                         // Same five slots as the stage, so a preset that turns
                         // through a color previews as one. Addressed by id: a
                         // GradientStop's `parent` is not the Rectangle, and the

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
     id: root
@@ -44,7 +45,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: Style.space(36)
         height: Style.space(20)
-        color: root.checked ? Color.accent : Ui.tint(0.18)
+        color: root.checked ? Commons.Color.accent : Ui.tint(0.18)
         Behavior on color { ColorAnimation { duration: 110 } }
 
         Rectangle {
@@ -52,7 +53,7 @@ Item {
             height: width
             y: 3
             x: root.checked ? parent.width - width - 3 : 3
-            color: Color.background
+            color: Commons.Color.background
             Behavior on x { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
         }
     }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 
 // Annotations live in screenshot pixel coordinates. Ids avoid `layer` and
@@ -316,7 +317,7 @@ Item {
                 anchors.margins: -(entry.frameGap + anno.px)
                 visible: anno.editable && entry.selected && !anno.doc.exporting && entry.framed
                 color: "transparent"
-                border.color: Color.accent
+                border.color: Commons.Color.accent
                 border.width: anno.px
                 radius: 0
             }
@@ -332,7 +333,7 @@ Item {
                                        Model.arrowHead(entry.stroke), entry.a.bend)
                     : null
                 ShapePath {
-                    strokeColor: Color.accent
+                    strokeColor: Commons.Color.accent
                     strokeWidth: anno.hairline
                     capStyle: ShapePath.RoundCap
                     fillColor: "transparent"
@@ -515,7 +516,7 @@ Item {
                     radius: entry.a.kind === "arrow" ? width / 2 : 0
                     color: "white"
                     border.width: anno.px
-                    border.color: Color.accent
+                    border.color: Commons.Color.accent
 
                     MouseArea {
                         anchors.fill: parent

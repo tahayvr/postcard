@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Hover label for a control. It reparents itself to the window's content item
 // so it draws over the panels either side of it: a tooltip left inside the
@@ -20,15 +21,15 @@ Rectangle {
     opacity: tip.visible ? 1 : 0
     Behavior on opacity { NumberAnimation { duration: 90 } }
 
-    color: Color.tooltip && Color.tooltip.background ? Color.tooltip.background : Color.background
+    color: Commons.Color.tooltip && Commons.Color.tooltip.background ? Commons.Color.tooltip.background : Commons.Color.background
     border.width: 1
-    border.color: Color.tooltip && Color.tooltip.border ? Color.tooltip.border : Ui.hairline
+    border.color: Commons.Color.tooltip && Commons.Color.tooltip.border ? Commons.Color.tooltip.border : Ui.hairline
 
     Text {
         id: label
         anchors.centerIn: parent
         text: tip.text
-        color: Color.tooltip && Color.tooltip.text ? Color.tooltip.text : Ui.text
+        color: Commons.Color.tooltip && Commons.Color.tooltip.text ? Commons.Color.tooltip.text : Ui.text
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
     }

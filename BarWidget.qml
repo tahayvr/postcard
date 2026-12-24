@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ui"
 import "ui/controls"
@@ -11,7 +12,7 @@ BarWidget {
 
     readonly property string icon: root.setting("icon", "󰆟")
 
-    readonly property color fg: root.bar ? root.bar.foreground : Color.popups.text
+    readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.popups.text
     readonly property string face: root.bar && root.bar.fontFamily
                                    ? root.bar.fontFamily : Style.font.family
 
@@ -94,7 +95,7 @@ BarWidget {
                 height: Style.spacing.popupRowHeight
                 radius: Style.cornerRadius
                 color: markHover.hovered
-                       ? Style.hoverFillFor(root.fg, Color.accent) : "transparent"
+                       ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent"
 
                 Wordmark {
                     anchors.left: parent.left
@@ -147,7 +148,7 @@ BarWidget {
                             anchors.rightMargin: row.delayed ? Style.space(4) : 0
                             radius: Style.cornerRadius
                             color: hover.hovered
-                                   ? Style.hoverFillFor(root.fg, Color.accent) : "transparent"
+                                   ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent"
 
                             Row {
                                 anchors.fill: parent
@@ -202,7 +203,7 @@ BarWidget {
                             width: Style.space(64)
                             radius: Style.cornerRadius
                             color: delayHover.hovered
-                                   ? Style.hoverFillFor(root.fg, Color.accent) : "transparent"
+                                   ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent"
 
                             Row {
                                 anchors.centerIn: parent
@@ -211,14 +212,14 @@ BarWidget {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: "\uf017"
-                                    color: CaptureDelay.seconds ? Color.accent : Qt.darker(root.fg, 1.3)
+                                    color: CaptureDelay.seconds ? Commons.Color.accent : Qt.darker(root.fg, 1.3)
                                     font.family: root.face
                                     font.pixelSize: Style.font.icon
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: CaptureDelay.label(CaptureDelay.seconds)
-                                    color: CaptureDelay.seconds ? Color.accent : root.fg
+                                    color: CaptureDelay.seconds ? Commons.Color.accent : root.fg
                                     font.family: root.face
                                     font.pixelSize: Style.font.body
                                 }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 
 // The crop selection, in screenshot pixels over the picture: what stays
@@ -131,7 +132,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             color: "transparent"
-            border.color: Color.accent
+            border.color: Commons.Color.accent
             border.width: crop.hairline
         }
 
@@ -166,7 +167,7 @@ Item {
                 y: (index === 2 || index === 3 ? frame.height : 0) - height / 2
                 width: crop.handle
                 height: crop.handle
-                color: Color.accent
+                color: Commons.Color.accent
                 border.width: crop.hairline
                 border.color: Qt.rgba(0, 0, 0, 0.55)
             }
@@ -185,7 +186,7 @@ Item {
                 x: (index === 1 ? frame.width : index === 3 ? 0 : frame.width / 2) - width / 2
                 y: (index === 2 ? frame.height : index === 0 ? 0 : frame.height / 2) - height / 2
                 visible: (across ? frame.width : frame.height) > crop.handle * 5
-                color: Color.accent
+                color: Commons.Color.accent
                 border.width: crop.hairline
                 border.color: Qt.rgba(0, 0, 0, 0.55)
             }

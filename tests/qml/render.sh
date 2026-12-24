@@ -10,20 +10,14 @@ out="${XDG_RUNTIME_DIR:-/tmp}/postcard-tests"
 mkdir -p "$out"
 
 # Qt 6.12 added a Color singleton to QtQuick, and a C++ singleton wins over
-# the stub's composite one whatever the import order, so under the plain qml
-# runtime every Color.* came out undefined. Quickshell resolves qs.Commons
-# first, so the shell itself is unaffected. The harness therefore runs on a
-# copy in the scratch directory whose `import QtQuick` stops at 6.11, before
-# Color existed; the plugin's own files are left as they are.
+# the stub's composite one whatever the import order, so a bare Color.* comes
+# out undefined here and fails the run. The plugin writes Commons.Color.
 root="$(cd "$here/../.." && pwd)"
 tree="$out/tree"
 rm -rf "$tree"
 mkdir -p "$tree/tests"
 cp -r "$root/ui" "$root/lib" "$root/assets" "$tree/"
 cp -r "$here" "$tree/tests/"
-if grep -q '"QtQuick/Color 6.12"' /usr/lib/qt6/qml/QtQuick/plugins.qmltypes 2>/dev/null; then
-  find "$tree" -name '*.qml' -exec sed -i 's/^import QtQuick$/import QtQuick 6.11/' {} +
-fi
 here="$tree/tests/qml"
 rm -f "$out/export.png" "$out/export-inset.png" "$out/export-gradient.png" "$out/export-mesh.png" \
       "$out/export-odd.png" "$out/export-spot.png" "$out/export-spot-oval.png" "$out/export-spot-ring.png" "$out/export-spot-edge.png" "$out/export-magnify.png" \
