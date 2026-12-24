@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Metrics and tints shared by every piece of editor chrome.
 QtObject {
@@ -19,13 +20,13 @@ QtObject {
     readonly property color fill: tint(0.06)
     readonly property color fillRaised: tint(0.085)   // the second half of a joined pair
     readonly property color fillHover: tint(0.11)
-    readonly property color fillActive: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.18)
-    readonly property color borderActive: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.6)
-    readonly property color text: Color.foreground
+    readonly property color fillActive: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
+    readonly property color borderActive: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.6)
+    readonly property color text: Commons.Color.foreground
     readonly property color textMuted: tint(0.55)
     readonly property color textFaint: tint(0.35)
 
     function tint(alpha) {
-        return Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, alpha);
+        return Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, alpha);
     }
 }

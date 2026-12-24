@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 
 // Single-select dropdown; options are [{key, label}].
 Item {
@@ -34,7 +35,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: root.currentLabel
             elide: Text.ElideRight
-            color: popup.opened ? Color.accent : Ui.text
+            color: popup.opened ? Commons.Color.accent : Ui.text
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
         }
@@ -67,7 +68,7 @@ Item {
         closePolicy: QQC.Popup.CloseOnEscape | QQC.Popup.CloseOnPressOutside
 
         background: Rectangle {
-            color: Color.menu && Color.menu.background ? Color.menu.background : Color.background
+            color: Commons.Color.menu && Commons.Color.menu.background ? Commons.Color.menu.background : Commons.Color.background
             border.width: 1
             border.color: Ui.borderActive
         }
@@ -115,7 +116,7 @@ Item {
                     anchors.leftMargin: Ui.padX
                     anchors.verticalCenter: parent.verticalCenter
                     text: parent.modelData.label
-                    color: parent.on ? Color.accent : Ui.text
+                    color: parent.on ? Commons.Color.accent : Ui.text
                     font.family: Style.font.family
                     font.pixelSize: Style.font.bodySmall
                 }

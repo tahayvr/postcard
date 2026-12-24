@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../../lib/Model.js" as Model
 
 // One of the user's own colors, or with `stops` one of their gradients, with
@@ -35,7 +36,7 @@ Item {
         anchors.fill: parent
         readonly property var slots: Model.gradientStops(root.isGradient ? root.stops : ["#000000"])
         border.width: root.active ? 2 : (rampArea.containsMouse ? 1 : 0)
-        border.color: root.active ? Color.foreground : Ui.textMuted
+        border.color: root.active ? Commons.Color.foreground : Ui.textMuted
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: ramp.slots[0].at; color: ramp.slots[0].color }
@@ -64,14 +65,14 @@ Item {
         anchors.topMargin: -Math.round(size / 3)
         anchors.rightMargin: -Math.round(size / 3)
         visible: hover.hovered
-        color: badgeArea.containsMouse ? Color.foreground : Color.background
+        color: badgeArea.containsMouse ? Commons.Color.foreground : Commons.Color.background
         border.width: 1
         border.color: Ui.textMuted
 
         Text {
             anchors.centerIn: parent
             text: "\u{F0156}"
-            color: badgeArea.containsMouse ? Color.background : Ui.text
+            color: badgeArea.containsMouse ? Commons.Color.background : Ui.text
             font.family: Style.font.family
             font.pixelSize: Math.round(badge.size * 0.8)
         }

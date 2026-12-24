@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
     id: root
@@ -11,7 +12,7 @@ Rectangle {
     height: Ui.swatch
     color: swatchColor
     border.width: active || ma.containsMouse ? 2 : 1
-    border.color: active ? Color.foreground
+    border.color: active ? Commons.Color.foreground
                 : ma.containsMouse ? Ui.textMuted
                 : Ui.hairline
 

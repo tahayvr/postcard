@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 
 // Laid out at output resolution and displayed scaled; grabToImage() renders it.
@@ -46,7 +47,7 @@ Item {
 
     readonly property color bgA: {
         if (doc.bgMode === "auto" && stage.autoSource !== "") return stage.autoSource;
-        if (doc.bgMode === "theme") return Color.background;
+        if (doc.bgMode === "theme") return Commons.Color.background;
         return doc.bgSolid;
     }
 
@@ -74,7 +75,7 @@ Item {
     }
     readonly property color chromeColor: {
         var tint = Model.chromeTint(stage.chromeSource);
-        return tint ? tint : Qt.darker(Color.background, 1.15);
+        return tint ? tint : Qt.darker(Commons.Color.background, 1.15);
     }
     readonly property color chromeTextColor: Model.textOn(Model.chromeTint(stage.chromeSource))
 

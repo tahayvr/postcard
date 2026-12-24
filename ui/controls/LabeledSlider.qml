@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
     id: root
@@ -123,14 +124,14 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width * track.norm
             height: 2
-            color: Color.accent
+            color: Commons.Color.accent
         }
         Rectangle {
             x: track.norm * (track.width - width)
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(12)
             height: width
-            color: Color.accent
+            color: Commons.Color.accent
             scale: ma.pressed ? 1.2 : 1
             Behavior on scale { NumberAnimation { duration: 90 } }
         }

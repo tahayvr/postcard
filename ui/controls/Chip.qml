@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // A toggleable label, for multi-select choices.
 Rectangle {
@@ -19,7 +20,7 @@ Rectangle {
         id: t
         anchors.centerIn: parent
         text: root.label
-        color: root.on ? Color.accent : Ui.textMuted
+        color: root.on ? Commons.Color.accent : Ui.textMuted
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
     }
