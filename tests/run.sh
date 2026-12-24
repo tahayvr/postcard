@@ -38,15 +38,18 @@ rm -f "$t.png" "$t-a.png" "$t-b.png"
 # The text row under a point: two lines of dark text and one of blue, each
 # found from a point on it or just beside it; a flat area and a point between
 # two lines that are too far apart find nothing; the second is the nearest
-# line within reach.
+# line within reach. The font is named because ImageMagick has no default one
+# without gsfonts, and then draws nothing. Whether the one q reaches below the
+# baseline (60) for the row rule depends on that font, so both ends pass.
+font="$(fc-match -f '%{file}' sans)"
 r="$XDG_RUNTIME_DIR/postcard-test-rows.png"
-magick -size 400x300 xc:'#f4f4f4' -fill '#222' -pointsize 18 -annotate +20+60 'The quick brown fox' \
+magick -size 400x300 xc:'#f4f4f4' -font "$font" -fill '#222' -pointsize 18 -annotate +20+60 'The quick brown fox' \
        -annotate +20+100 'jumps over the dog' -fill '#3366cc' -pointsize 14 -annotate +20+200 'small blue line' "$r" 2>/dev/null
 read -r t1 b1 <<<"$(bash "$root/bin/postcard-rows" "$r" 120 55)"
 read -r t2 b2 <<<"$(bash "$root/bin/postcard-rows" "$r" 120 80)"
 read -r t3 b3 <<<"$(bash "$root/bin/postcard-rows" "$r" 80 196)"
 flat="$(bash "$root/bin/postcard-rows" "$r" 300 260)"
-if [ "${t1:-}" ] && (( t1 >= 44 && t1 <= 50 && b1 >= 62 && b1 <= 68 )) \
+if [ "${t1:-}" ] && (( t1 >= 44 && t1 <= 50 && b1 >= 60 && b1 <= 68 )) \
    && [ "${t2:-}" ] && (( t2 >= 84 && t2 <= 92 )) && [ "${t3:-}" ] && (( b3 - t3 >= 8 && b3 - t3 <= 16 )) \
    && [ -z "$flat" ]; then
   echo "postcard-rows finds the line of text under a point ($t1-$b1, $t2-$b2, $t3-$b3)"

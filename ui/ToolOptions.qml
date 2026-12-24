@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import "controls"
 import "../lib/Model.js" as Model
 import "../lib/Redact.js" as Redact
@@ -156,7 +157,7 @@ Loader {
                         focus: true
                         closePolicy: QQC.Popup.CloseOnEscape | QQC.Popup.CloseOnPressOutside
                         background: Rectangle {
-                            color: Color.menu && Color.menu.background ? Color.menu.background : Color.background
+                            color: Commons.Color.menu && Commons.Color.menu.background ? Commons.Color.menu.background : Commons.Color.background
                             border.width: 1
                             border.color: Ui.borderActive
                         }
@@ -286,9 +287,9 @@ Loader {
                     }
                 }
                 Swatch {
-                    swatchColor: Color.accent
-                    active: Qt.colorEqual(opts.ink, Color.accent)
-                    onPicked: opts.setInk(Color.accent)
+                    swatchColor: Commons.Color.accent
+                    active: Qt.colorEqual(opts.ink, Commons.Color.accent)
+                    onPicked: opts.setInk(Commons.Color.accent)
                 }
 
                 Repeater {
@@ -326,7 +327,7 @@ Loader {
                         closePolicy: QQC.Popup.CloseOnEscape | QQC.Popup.CloseOnPressOutside
 
                         background: Rectangle {
-                            color: Color.menu && Color.menu.background ? Color.menu.background : Color.background
+                            color: Commons.Color.menu && Commons.Color.menu.background ? Commons.Color.menu.background : Commons.Color.background
                             border.width: 1
                             border.color: Ui.borderActive
                         }

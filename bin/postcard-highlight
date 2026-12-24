@@ -2,7 +2,8 @@
 # postcard-highlight [lang] [bat-theme] [numbers 0|1] [columns]  (code on stdin)
 # Prints ANSI-colored code, wrapped at `columns` the way bat wraps it: a
 # continuation line keeps the gutter, so a long URL folds under its line
-# number rather than running the card off the edge.
+# number rather than running the card off the edge. Since 0.27 bat leaves the
+# gutter out of piped output unless --decorations=always asks for it.
 set -u
 lang="${1:-}"
 theme="${2:-ansi}"
@@ -16,8 +17,8 @@ trap 'rm -f "$tmp"' EXIT
 cat > "$tmp"
 
 run() { # run [-l lang]
-  COLORTERM=truecolor bat --color=always --paging=never --wrap=character \
-    --italic-text=always --terminal-width="$columns" --style="$style" \
+  COLORTERM=truecolor bat --color=always --decorations=always --paging=never \
+    --wrap=character --italic-text=always --terminal-width="$columns" --style="$style" \
     "$@" --theme="$theme" "$tmp" 2>/dev/null
 }
 

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // One strip of options; [{key, label}].
 Flow {
@@ -29,7 +30,7 @@ Flow {
                 id: t
                 anchors.centerIn: parent
                 text: modelData.label
-                color: parent.on ? Color.accent : Ui.text
+                color: parent.on ? Commons.Color.accent : Ui.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.bodySmall
             }

@@ -1,12 +1,13 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Title bar. Omarchy windows carry no buttons, so this is the title alone.
 Rectangle {
     id: chrome
     property string title: ""
     property real topRadius: 0
-    property color textColor: Color.foreground
+    property color textColor: Commons.Color.foreground
 
     width: parent ? parent.width : 0
     visible: height > 0

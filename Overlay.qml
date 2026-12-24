@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import "ui"
 import "ui/controls"
 import "lib/Redact.js" as Redact
@@ -48,7 +49,7 @@ Item {
     // shell's colors change.
     property string themeLines: ""
     Connections {
-        target: Color
+        target: Commons.Color
         function onBackgroundChanged() { themeProc.running = true; wallpaperProc.running = true; }
     }
     Process {
@@ -371,7 +372,7 @@ Item {
 
     function codePalette() {
         var t = Code.themeByKey(doc.codeTheme);
-        if (t.key === "omarchy") return Code.paletteFromTheme(root.themeLines, String(Color.foreground));
+        if (t.key === "omarchy") return Code.paletteFromTheme(root.themeLines, String(Commons.Color.foreground));
         if (t.system) return Code.paletteFromTheme(root.codeThemeLines, "");
         return Code.defaultPalette(t.fg);
     }
@@ -1661,7 +1662,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: Color.menu && Color.menu.scrim ? Color.menu.scrim : Qt.rgba(0, 0, 0, 0.55)
+            color: Commons.Color.menu && Commons.Color.menu.scrim ? Commons.Color.menu.scrim : Qt.rgba(0, 0, 0, 0.55)
             MouseArea {
                 anchors.fill: parent
                 onClicked: root.dismiss()

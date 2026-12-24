@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "controls"
 import "../lib/Model.js" as Model
 
@@ -245,9 +246,9 @@ Rectangle {
         }
     }
 
-    color: Color.menu && Color.menu.background ? Color.menu.background : Color.background
+    color: Commons.Color.menu && Commons.Color.menu.background ? Commons.Color.menu.background : Commons.Color.background
     border.width: 1
-    border.color: Color.menu && Color.menu.border ? Color.menu.border : Ui.hairline
+    border.color: Commons.Color.menu && Commons.Color.menu.border ? Commons.Color.menu.border : Ui.hairline
 
     // Under everything: catches clicks that would otherwise reach the scrim
     // and close the editor, and takes focus back from text fields.
@@ -530,9 +531,9 @@ Rectangle {
                     id: band
                     z: 2
                     visible: marquee.boxing
-                    color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.12)
+                    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.12)
                     border.width: 1
-                    border.color: Color.accent
+                    border.color: Commons.Color.accent
                 }
 
                 // What the export grabs, rather than the stage itself: padded up

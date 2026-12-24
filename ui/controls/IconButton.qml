@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
     id: root
@@ -16,7 +17,7 @@ Rectangle {
 
     implicitWidth: label !== "" ? row.implicitWidth + Ui.padX * 2 : Ui.button
     implicitHeight: Ui.button
-    color: primary ? (ma.containsMouse ? Qt.lighter(Color.accent, 1.12) : Color.accent)
+    color: primary ? (ma.containsMouse ? Qt.lighter(Commons.Color.accent, 1.12) : Commons.Color.accent)
          : active ? Ui.fillActive
          : ma.containsMouse ? Ui.fillHover
          : rest
@@ -24,7 +25,7 @@ Rectangle {
     border.color: Ui.borderActive
     Behavior on color { ColorAnimation { duration: 90 } }
 
-    readonly property color ink: primary ? Color.background : active ? Color.accent : Ui.text
+    readonly property color ink: primary ? Commons.Color.background : active ? Commons.Color.accent : Ui.text
 
     Row {
         id: row
