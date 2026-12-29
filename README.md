@@ -97,6 +97,8 @@ the picture that should not be public.
 - Clipboard or disk, PNG or JPEG, at 1x, 2x or 3x
 - Optionally, every capture goes onto the clipboard as it is taken, for pasting
   without editing (Settings)
+- Optionally, Copy closes the editor once the picture is on the clipboard
+  (Settings)
 - The preview is the file
 
 **Recent cards**

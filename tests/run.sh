@@ -88,6 +88,26 @@ left="$(bash "$root/bin/postcard-recent" list "$rd" | jq 'length')"
   || { echo "postcard-recent: kept '$kept', thumb '$thumb', copy differs by '$copied', left '$left', decoy $([ -d "$decoy" ] && echo kept || echo deleted), copies '$swapped'"; fail=1; }
 rm -rf "$rd" "$rd-shot.png" "$decoy"
 
+# A copy says so only when the picture reached the clipboard, since the editor
+# may close on it: with a wl-copy that works, one that fails, and a picture
+# that cannot be read, in a format that is piped and one that is not.
+cd_="$(mktemp -d)"
+printf '#!/bin/sh\ncat > "%s/clip"\nexit "${CLIP_STATUS:-0}"\n' "$cd_" > "$cd_/wl-copy"
+chmod +x "$cd_/wl-copy"
+magick -size 20x10 xc:'#ff00ff' "$cd_/a.png" 2>/dev/null
+echo "not a picture" > "$cd_/bad.png"
+copies=""
+for f in png webp; do
+  copies+="$(PATH="$cd_:$PATH" bash "$root/bin/postcard-deliver" copy "$cd_/a.png" "" "$f" 92 20 10 2>/dev/null) $?;"
+  copies+="$(magick identify -format '%m %wx%h' "$cd_/clip" 2>/dev/null);"
+  copies+="$(CLIP_STATUS=1 PATH="$cd_:$PATH" bash "$root/bin/postcard-deliver" copy "$cd_/a.png" "" "$f" 92 20 10 2>/dev/null) $?;"
+  copies+="$(PATH="$cd_:$PATH" bash "$root/bin/postcard-deliver" copy "$cd_/bad.png" "" "$f" 92 20 10 2>/dev/null) $?;"
+done
+want="Copied to the clipboard 0;PNG 20x10;Could not copy to the clipboard 1;Could not copy to the clipboard 1;"
+[ "$copies" = "$want$want" ] && echo "postcard-deliver says copied only when it is" \
+  || { echo "postcard-deliver copy gave '$copies'"; fail=1; }
+rm -rf "$cd_"
+
 echo "== qmllint"
 lintroot="$(mktemp -d)"
 ln -s "${OMARCHY_PATH:-/usr/share/omarchy}/shell" "$lintroot/qs"

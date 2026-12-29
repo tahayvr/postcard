@@ -53,6 +53,7 @@ QtObject {
     // settings.json.
     property bool saveCopies: true
     property bool captureCopies: false
+    property bool copyCloses: false
     property var userGradients: []
 
     // Saved looks, kept on disk by the overlay like the colors; the one in
