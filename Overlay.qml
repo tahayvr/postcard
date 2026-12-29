@@ -966,6 +966,12 @@ Item {
         recordProc.running = true;
     }
 
+    function recordAgain() {
+        if (!root.recordWanted || recordProc.running) return;
+        root.recordWanted = false;
+        root.recordRecent("");
+    }
+
     Process {
         id: recordProc
         property string id: ""
@@ -974,8 +980,11 @@ Item {
         property string input: ""
         stdinEnabled: true
         onRunningChanged: {
-            if (running) { write(input); stdinEnabled = false; }
-            else stdinEnabled = true;
+            if (running) { write(input); stdinEnabled = false; return; }
+            stdinEnabled = true;
+            // A record asked for meanwhile. Started any sooner, before this
+            // one is quite over, it would never see the end of its input.
+            Qt.callLater(root.recordAgain);
         }
         stdout: StdioCollector {
             onStreamFinished: {
@@ -1004,7 +1013,6 @@ Item {
                 } else if (text.trim().length) {
                     console.warn("postcard: recent card not kept: " + text.trim());
                 }
-                if (root.recordWanted) { root.recordWanted = false; root.recordRecent(""); }
             }
         }
     }
