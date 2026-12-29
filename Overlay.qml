@@ -892,6 +892,7 @@ Item {
         target: doc
         function onSaveCopiesChanged() { if (root.settingsReady) settingsSave.restart(); }
         function onCaptureCopiesChanged() { if (root.settingsReady) settingsSave.restart(); }
+        function onCopyClosesChanged() { if (root.settingsReady) settingsSave.restart(); }
     }
 
     // ---- recent cards ------------------------------------------------------
@@ -966,6 +967,12 @@ Item {
         recordProc.running = true;
     }
 
+    function recordAgain() {
+        if (!root.recordWanted || recordProc.running) return;
+        root.recordWanted = false;
+        root.recordRecent("");
+    }
+
     Process {
         id: recordProc
         property string id: ""
@@ -974,8 +981,11 @@ Item {
         property string input: ""
         stdinEnabled: true
         onRunningChanged: {
-            if (running) { write(input); stdinEnabled = false; }
-            else stdinEnabled = true;
+            if (running) { write(input); stdinEnabled = false; return; }
+            stdinEnabled = true;
+            // A record asked for meanwhile. Started any sooner, before this
+            // one is quite over, it would never see the end of its input.
+            Qt.callLater(root.recordAgain);
         }
         stdout: StdioCollector {
             onStreamFinished: {
@@ -1004,7 +1014,6 @@ Item {
                 } else if (text.trim().length) {
                     console.warn("postcard: recent card not kept: " + text.trim());
                 }
-                if (root.recordWanted) { root.recordWanted = false; root.recordRecent(""); }
             }
         }
     }
@@ -1432,9 +1441,21 @@ Item {
     }
 
     function copy() {
+        return copyThen(false);
+    }
+
+    // Copy as asked for in the editor, which may close it (Settings). A
+    // script's copy never does: nothing can be rendered once it is closed.
+    function copyFromEditor() {
+        return copyThen(doc.copyCloses);
+    }
+
+    function copyThen(closes) {
+        var gen = doc.cardGen;
         return exportTo(root.scratchDir + "/postcard-copy.png", function (p) {
             deliver.args = ["copy", p, "", doc.format, String(doc.quality),
                             String(doc.outWidth), String(doc.outHeight)];
+            deliver.closeGen = closes ? gen : -1;
             deliver.running = true;
         });
     }
@@ -1465,6 +1486,8 @@ Item {
     Process {
         id: deliver
         property var args: []
+        // The card (doc.cardGen) whose copy closes the editor, or -1.
+        property int closeGen: -1
         command: ["bash", root.pluginDir + "bin/postcard-deliver"].concat(args)
         stdout: StdioCollector {
             onStreamFinished: {
@@ -1479,6 +1502,13 @@ Item {
                 }
                 // What was just rendered is the shelf's picture of this card.
                 root.recordRecent(String(deliver.args[1]));
+                // Only once the picture is on the clipboard; a failed copy
+                // leaves the editor up with the reason. Another card, or a
+                // capture or dialog begun meanwhile, is not to be closed.
+                var closeGen = deliver.closeGen;
+                deliver.closeGen = -1;
+                if (closeGen === doc.cardGen && deliver.args[0] === "copy"
+                        && msg === "Copied to the clipboard" && window.visible) root.dismiss();
             }
         }
     }
@@ -1601,7 +1631,7 @@ Item {
             // With marks selected the clipboard keys are about them; with
             // none, Ctrl+C copies the picture as it always has.
             case Qt.Key_C:
-                if (doc.selectedIds.length === 0) { root.copy(); return true; }
+                if (doc.selectedIds.length === 0) { root.copyFromEditor(); return true; }
                 var copied = doc.copySelection();
                 editor.statusText = copied ? "Copied " + Model.plural(copied, "mark") : "Nothing to copy";
                 return true;
@@ -1729,7 +1759,7 @@ Item {
                 onCaptureRequested: function (mode) { root.capture(mode, mode === "fullscreen" ? CaptureDelay.seconds : 0); }
                 onCodeRequested: root.code()
                 onCloseRequested: root.dismiss()
-                onCopyRequested: root.copy()
+                onCopyRequested: root.copyFromEditor()
                 onDragOutRequested: root.dragOut()
                 onLogoRequested: root.pickLogo()
                 onAddShotRequested: function (how) { root.add(how); }

@@ -36,6 +36,17 @@ Item {
         }
 
         Section {
+            title: "Copying"
+
+            Toggle {
+                label: "Close the editor after copying"
+                hint: "Copy and Ctrl+C close Postcard once the picture is on the clipboard"
+                checked: prefs.doc.copyCloses
+                onToggled: function (v) { prefs.doc.copyCloses = v; }
+            }
+        }
+
+        Section {
             title: "Capturing"
 
             Toggle {

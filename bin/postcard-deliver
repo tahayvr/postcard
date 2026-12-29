@@ -86,10 +86,15 @@ case "$action" in
     ;;
   copy)
     tmp="${src%.png}.out.${format}"
-    encode "$src" "$tmp"
-    clip "$tmp"
+    # The editor may close on this line, so it is only said when it is true.
+    if encode "$src" "$tmp" && clip "$tmp"; then
+      msg="Copied to the clipboard" status=0
+    else
+      msg="Could not copy to the clipboard" status=1
+    fi
     rm -f "$tmp"
-    echo "Copied to the clipboard"
+    echo "$msg"
+    exit "$status"
     ;;
   save)
     [ -n "$dest" ] || { echo "No destination"; exit 1; }
